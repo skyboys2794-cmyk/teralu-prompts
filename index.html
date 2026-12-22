@@ -649,6 +649,12 @@
     }
     @media(max-width:340px){.grid{grid-template-columns:1fr}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    .channel-section{margin:22px 0;padding:16px;border:1px solid #393145;border-radius:18px;background:#17141f}
+    .channel-nav{display:flex;gap:8px;overflow-x:auto;margin:10px 0}.channel-nav a{color:#e7dcff;text-decoration:none;white-space:nowrap;padding:10px 14px;border:1px solid #423352;border-radius:10px;font-size:.85rem}
+    .video-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(155px,30%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0}
+    .video-tile{display:flex;flex-direction:column;gap:8px;scroll-snap-align:start;color:#f7f5ff;text-decoration:none;min-width:0}.video-tile img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:#241c33}.video-tile strong{font-size:.86rem;line-height:1.4;overflow-wrap:anywhere}.video-tile span{color:#cbb4f6;font-size:.75rem}
+    .channel-section p{color:#aaa5bb;font-size:.85rem}.channel-section h2{font-size:1.2rem}.channel-section .channel-nav{flex-wrap:wrap}
+    @media(max-width:600px){.video-rail{grid-auto-columns:65%}.channel-section{padding:12px}}
   </style>
 </head>
 <body>
@@ -673,7 +679,9 @@
       </div>
     </header>
 
+    <nav class="channel-nav" aria-label="Explore Teralu"><a href="#galleryHeading">AI Prompts</a><a href="#watchTeralu">Latest Videos</a><a href="#storyTeralu">Telugu Stories</a></nav>
     <section class="feature-hero" aria-label="Featured New Year collection"><img src="/images/ny-1.png" alt="New Year AI portrait example" fetchpriority="high"><div class="feature-copy"><span class="feature-kicker">✦ FEATURED NOW</span><h2>New Year 2027</h2><p>Make your next profile photo unforgettable.</p><button class="btn" id="featureExplore">Explore collection</button></div></section>
+    <section id="watchTeralu" class="channel-section"><div class="section-heading"><h2>Watch Teralu Originals</h2><a href="https://www.youtube.com/@teraluoriginals/shorts" target="_blank" rel="noopener" style="color:#d8b4fe;font-size:.8rem">View Shorts ↗</a></div><p>Telugu stories, mystery, emotions and creative videos.</p><div id="channelVideos" class="video-rail" aria-live="polite"></div><p id="channelFeedStatus">Loading latest videos…</p><div class="channel-nav"><a href="https://www.youtube.com/@teraluoriginals" target="_blank" rel="noopener">Watch on YouTube ↗</a><a href="https://www.instagram.com/teraluoriginals/" target="_blank" rel="noopener">Instagram Reels ↗</a></div><div id="storyTeralu"><h2>మిగిలిన క్షణాలు</h2><p>Explore our Telugu mystery storytelling series.</p><div id="storyVideos" class="video-rail"></div><a href="https://www.youtube.com/@teraluoriginals/search?query=మిగిలిన%20క్షణాలు" target="_blank" rel="noopener" style="color:#d8b4fe">Find episodes on YouTube ↗</a></div></section>
     <div class="studio-cta"><a href="https://www.youtube.com/@teraluoriginals" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a><a href="https://www.instagram.com/teraluoriginals/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a></div>
     <input class="studio-search" id="studioSearch" type="search" placeholder="Search portraits, festivals, fashion, art..." aria-label="Search prompts" />
     <p class="studio-note" id="studioCount" aria-live="polite"></p>
@@ -1341,6 +1349,25 @@
       showToast("Demo flags reset! Tap Copy to test YouTube & Instagram celebrations.");
     });
 
+    function trackVideoClick(id) {
+      try { const key="teralu_video_clicks";const counts=JSON.parse(localStorage.getItem(key)||"{}");counts[id]=(counts[id]||0)+1;localStorage.setItem(key,JSON.stringify(counts)); } catch {}
+    }
+    function videoTile(v) {
+      const a=document.createElement("a");a.className="video-tile";a.href="https://www.youtube.com/watch?v="+v.id;a.target="_blank";a.rel="noopener noreferrer";
+      const img=document.createElement("img");img.src="https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg";img.alt=v.title;img.loading="lazy";img.decoding="async";
+      const title=document.createElement("strong");title.textContent=v.title;const action=document.createElement("span");action.textContent="▶ Watch on YouTube";
+      a.append(img,title,action);a.addEventListener("click",()=>trackVideoClick(v.id));return a;
+    }
+    async function loadChannelVideos() {
+      const status=document.getElementById("channelFeedStatus");
+      try {const response=await fetch("/.netlify/functions/channel-videos");if(!response.ok)throw Error();const data=await response.json();const videos=(data.videos||[]).filter(v=>/^[\w-]{11}$/.test(v.id)&&typeof v.title==="string");
+        if(!videos.length)throw Error();
+        videos.slice(0,6).forEach(v=>document.getElementById("channelVideos").append(videoTile(v)));
+        videos.filter(v=>v.title.includes("మిగిలిన క్షణాలు")).forEach(v=>document.getElementById("storyVideos").append(videoTile(v)));
+        status.textContent=data.unavailable?"Showing cached channel videos.":"Latest uploads from our YouTube channel.";
+      } catch {status.textContent="Explore our latest uploads directly on YouTube.";}
+    }
+    loadChannelVideos();
     async function shareStudio(item) {
       const url = new URL(location.origin + "/");
       if (item) url.searchParams.set("prompt", item.id);
