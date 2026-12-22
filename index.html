@@ -777,8 +777,9 @@
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand("copy");
+        const copied = document.execCommand("copy");
         document.body.removeChild(ta);
+        if (!copied) throw new Error("Clipboard unavailable");
       }
     }
 
@@ -1011,23 +1012,24 @@
       modalBox.classList.remove("celebration-mode");
       waitingPill.classList.remove("show");
       manualBackBtn.style.display = "none";
-      copyNowBtn.style.display = "none";
+      copyNowBtn.style.display = "inline-flex";
+      copyNowBtn.textContent = "Skip & Copy Prompt";
       visitLink.style.display = "inline-flex";
 
       if (platform === "yt") {
         modalEmblem.innerHTML = SVG_ICONS.yt;
-        modalKicker.textContent = "Step 1 of 2 • Free Festival Prompts";
-        modalTitle.textContent = "Visit Teralu Originals on YouTube";
-        modalDesc.textContent = "Check out Teralu Originals on YouTube, then come right back here to unlock and copy your prompt.";
-        visitLink.textContent = "▶ Open YouTube Channel";
+        modalKicker.textContent = "Support our free creative library";
+        modalTitle.textContent = "Enjoy our prompts? Subscribe on YouTube";
+        modalDesc.textContent = "Subscribe if you enjoy our free prompts. Return here to copy, or skip and copy now.";
+        visitLink.textContent = "▶ Subscribe on YouTube";
         visitLink.href = YOUTUBE_URL;
         visitLink.className = "btn btn-yt";
       } else {
         modalEmblem.innerHTML = SVG_ICONS.ig;
-        modalKicker.textContent = "Final Step • Unlock Unlimited Copy";
-        modalTitle.textContent = "Visit Teralu Originals on Instagram";
-        modalDesc.textContent = "Check out our Instagram for more Christmas & New Year 2027 drops, then return for instant copying.";
-        visitLink.textContent = "◎ Open Instagram Page";
+        modalKicker.textContent = "Discover more creative ideas";
+        modalTitle.textContent = "Follow Teralu Originals on Instagram";
+        modalDesc.textContent = "Follow us for fresh AI photo ideas and festival collections. Return here to copy, or skip and copy now.";
+        visitLink.textContent = "◎ Follow on Instagram";
         visitLink.href = INSTAGRAM_URL;
         visitLink.className = "btn btn-ig";
       }
@@ -1044,15 +1046,16 @@
       manualBackBtn.style.display = "none";
       copyNowBtn.style.display = "inline-flex";
       modalEmblem.innerHTML = SVG_ICONS.celebrate;
+      copyNowBtn.textContent = "Copy Prompt Now ✨";
 
       if (platform === "yt") {
-        modalKicker.textContent = "🎉 Congratulations!";
-        modalTitle.textContent = "Merry Christmas & Welcome!";
-        modalDesc.textContent = "Thank you for visiting Teralu Originals on YouTube. Your prompt is unlocked and ready to copy!";
+        modalKicker.textContent = "Thanks for visiting";
+        modalTitle.textContent = "Welcome back!";
+        modalDesc.textContent = "Thanks for checking out our channel. Your prompt is ready to copy.";
       } else {
-        modalKicker.textContent = "🎆 All-Access Unlocked!";
-        modalTitle.textContent = "Happy New Year 2027!";
-        modalDesc.textContent = "Thank you for supporting both YouTube & Instagram. Enjoy unlimited one-tap copying across every prompt!";
+        modalKicker.textContent = "Thanks for visiting";
+        modalTitle.textContent = "Welcome back!";
+        modalDesc.textContent = "Thanks for checking out our page. Your prompt is ready to copy.";
       }
 
       syncStatusChips();
@@ -1089,7 +1092,7 @@
       addRipple(visitLink, e);
       if (!activePlatform) return;
       const flagKey = activePlatform === "yt" ? "teralu_yt" : "teralu_ig";
-      setFlag(flagKey);
+      // Opening a social app does not verify a subscription or follow.
       awaitingReturn = activePlatform;
       syncStatusChips();
       waitingPill.classList.add("show");
@@ -1116,7 +1119,9 @@
 
     copyNowBtn.addEventListener("click", async (e) => {
       addRipple(copyNowBtn, e);
-      await copyText(pendingPrompt);
+      try { await copyText(pendingPrompt); } catch { showToast("Copy failed. Please try again."); return; }
+      recordCopy();
+      awaitingReturn = null;
       markButtonCopied(pendingButton);
       backdrop.classList.remove("open");
       launchConfetti("mini", 42);
@@ -1135,17 +1140,30 @@
       }
     });
 
+    let copyCount = 0;
+    try { copyCount = Math.max(0, Number(localStorage.getItem("teralu_copy_count_v2")) || 0); } catch {}
+    function recordCopy() {
+      copyCount++;
+      try { localStorage.setItem("teralu_copy_count_v2", String(copyCount)); } catch {}
+    }
+    function reminderFor(n) {
+      if (n === 1) return "yt";
+      if (n === 3) return "ig";
+      if (n >= 11 && (n - 11) % 10 === 0) return ((n - 11) / 10) % 2 === 0 ? "yt" : "ig";
+      return null;
+    }
     function handleCopyClick(promptText, btn, evt) {
       addRipple(btn, evt);
       pendingPrompt = promptText;
       pendingButton = btn;
-
-
+      const platform = reminderFor(copyCount + 1);
+      if (platform) { openVisitModal(platform); return; }
       copyText(promptText).then(() => {
+        recordCopy();
         markButtonCopied(btn);
         launchConfetti("mini", 32);
         showToast("Prompt copied! Paste in ChatGPT or Gemini ✨");
-      });
+      }).catch(() => showToast("Copy failed. Open the preview and select the prompt manually."));
     }
 
     let activeLightboxPrompt = "";
