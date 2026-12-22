@@ -597,6 +597,58 @@
     .feature-kicker{color:#ffd477;font-size:.72rem;font-weight:800;letter-spacing:.08em}.feature-copy .btn{width:auto;min-height:44px;padding:10px 16px}
     .section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}.section-heading h2{font-size:1.25rem}.share-action{border:1px solid #655777;border-radius:10px;background:#20182b;color:#f5eaff;min-height:44px;padding:8px 12px;cursor:pointer;font:inherit;font-size:.8rem}.card-share{width:100%;margin-top:6px}.feature-note{color:#b7a9c8;font-size:.78rem;margin-bottom:12px}
     @media(max-width:600px){.feature-hero{min-height:190px}.feature-copy{padding:15px;width:80%}.feature-copy p{font-size:.8rem}.feature-hero img{width:70%}.section-heading h2{font-size:1.1rem}}
+    /* Studio design system — responsive overrides */
+    :root{--bg:#0c0b12;--surface:#16141f;--border:#302b40;--text:#f7f5ff;--muted:#aaa5bb;--gold:#e1c5ff;--radius:16px}
+    body{background:radial-gradient(ellipse at 80% 0%,#24163e 0%,transparent 40%),#0c0b12;padding:20px 16px 40px}
+    #ambientCanvas{display:none}
+    .container{max-width:1160px}
+    header{text-align:left;padding:10px 0 12px;animation:none}
+    header h1{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.15;letter-spacing:-.045em;color:var(--text);background:none;-webkit-text-fill-color:currentColor;margin:12px 0 8px}
+    header p{font-size:.9rem;line-height:1.5;color:var(--muted);margin:0;max-width:650px}
+    .brand-pill{background:#1c1729;border:1px solid #423352;color:#e5d4ff;letter-spacing:.04em;font-size:.72rem}
+    header .studio-note{text-align:left;margin:10px 0 0;font-size:.75rem}
+    .steps-bar{display:none}
+    .feature-hero{border-color:#49365e;background:#191426;min-height:235px;margin:8px 0 16px}
+    .feature-hero:after{background:linear-gradient(90deg,#14101e 5%,rgba(20,16,30,.95) 30%,rgba(20,16,30,.15) 100%)}
+    .feature-kicker{color:#d8b4fe}.feature-copy h2{letter-spacing:-.035em}
+    .feature-copy .btn,.card .btn{background:linear-gradient(135deg,#7544c7,#5733a5);box-shadow:none}
+    .studio-cta{justify-content:flex-start;margin:0 0 14px;gap:8px}
+    .studio-cta a{flex:0 1 auto;border-color:#3c344c;background:#1b1725;font-size:.8rem;min-height:44px}
+    .studio-search{width:100%;margin:0 0 10px;border-color:#3c344c;background:#17141f;outline-offset:3px}
+    .tabs{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:8px}
+    .tab{flex:0 0 auto;border-color:#393145;background:#191623;color:#c8c1d8;min-height:44px}
+    .tab.active{background:#7544c7;color:white;border-color:#9b73e5}
+    .grid{gap:16px;align-items:stretch}
+    .card{background:#17141f;border:1px solid #302b40;box-shadow:none;min-width:0;overflow:hidden}
+    .card-body{min-width:0;padding:13px;gap:8px}
+    .card h2{line-height:1.35;overflow-wrap:anywhere;min-height:2.7em}
+    .prompt-preview{display:none}
+    .card-share{margin:0;background:transparent;border-color:#443a55}
+    .tag-floating{max-width:calc(100% - 44px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f0dfff}
+    .modal,.lightbox-card{background:#181421;border-color:#4a3b5e;max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain}
+    .modal{padding:22px;max-width:420px}
+    .modal .btn,.lightbox-body .btn{width:100%;min-height:48px;margin:8px 0 0;white-space:normal;line-height:1.35;flex-shrink:0;position:relative}
+    .modal-close{display:block;width:100%;min-height:44px;margin:6px 0 0}
+    .modal h3,.modal p{overflow-wrap:anywhere;line-height:1.45}
+    .waiting-pill{max-width:100%;white-space:normal}
+    .lightbox-body{display:flex;flex-direction:column;gap:8px}
+    .lightbox-prompt{max-height:24dvh;overflow-wrap:anywhere}
+    .feature-hero img{animation:studioReveal .7s ease-out both}
+    @keyframes studioReveal{from{opacity:.5;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+    @media(max-width:600px){
+      body{padding:12px 12px calc(24px + env(safe-area-inset-bottom))}
+      header h1{font-size:1.65rem}header p{font-size:.84rem}
+      .feature-hero{min-height:195px}.feature-copy{width:78%;padding:15px}
+      .studio-cta{display:grid;grid-template-columns:1fr 1fr}.studio-cta a{justify-content:center;text-align:center;padding:8px;font-size:.75rem;line-height:1.3}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .card-body{padding:10px;gap:7px}.card h2{font-size:.88rem;min-height:2.7em}
+      .card .btn,.card-share{font-size:.78rem;min-height:44px;padding:8px 5px;line-height:1.3}
+      .modal{padding:18px 16px}.emblem-wrap{width:62px;height:62px;margin-bottom:8px}
+      .backdrop{padding:12px;align-items:center}.lightbox-card img{max-height:43dvh;object-fit:contain}
+      .section-heading{gap:8px}.section-heading h2{font-size:1rem}
+    }
+    @media(max-width:340px){.grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
 </head>
 <body>
@@ -610,7 +662,7 @@
         Teralu Originals • AI Prompt Studio
       </div>
       <h1>Latest AI Image Creation Prompts</h1>
-      <p>Explore free creative prompts for ChatGPT and Gemini — portraits, festivals, fashion, digital art and more.</p>
+      <p>Discover inspiring looks, trending collections and ready-to-use prompts for ChatGPT &amp; Gemini.</p>
 
       <div class="studio-note">Free prompts • No sign-up required</div><div class="status-strip" hidden style="display:none"><span id="ytChip"></span><span id="igChip"></span></div>
 
@@ -661,11 +713,11 @@
 
       <div id="waitingPill" class="waiting-pill">
         <span class="spinner"></span>
-        <span>Come back to this tab after visiting to unlock your celebration!</span>
+        <span>Return to this tab after visiting to copy your prompt.</span>
       </div>
 
       <a id="visitLink" class="btn" target="_blank" rel="noopener noreferrer"></a>
-      <button id="manualBackBtn" class="btn btn-ghost" style="display:none;">I'm Back — Claim &amp; Unlock ✨</button>
+      <button id="manualBackBtn" class="btn btn-ghost" style="display:none;">I'm Back — Continue</button>
       <button id="copyNowBtn" class="btn btn-celebrate" style="display:none;">Copy Prompt Now ✨</button>
       <button id="closeModal" class="modal-close">Maybe later</button>
     </div>
@@ -1030,14 +1082,16 @@
       waitingPill.classList.remove("show");
       manualBackBtn.style.display = "none";
       copyNowBtn.style.display = "inline-flex";
-      copyNowBtn.textContent = "Skip & Copy Prompt";
+      const visitedBefore = getFlag("teralu_visited_" + platform);
+      copyNowBtn.textContent = visitedBefore ? "Skip & Copy Prompt" : "Continue without visiting";
+      closeModal.textContent = "Cancel";
       visitLink.style.display = "inline-flex";
 
       if (platform === "yt") {
         modalEmblem.innerHTML = SVG_ICONS.yt;
         modalKicker.textContent = "Support our free creative library";
         modalTitle.textContent = "Enjoy our prompts? Subscribe on YouTube";
-        modalDesc.textContent = "Subscribe if you enjoy our free prompts. Return here to copy, or skip and copy now.";
+        modalDesc.textContent = "Discover our latest videos and subscribe if you enjoy them. Return here to copy your prompt.";
         visitLink.textContent = "▶ Subscribe on YouTube";
         visitLink.href = YOUTUBE_URL;
         visitLink.className = "btn btn-yt";
@@ -1045,7 +1099,7 @@
         modalEmblem.innerHTML = SVG_ICONS.ig;
         modalKicker.textContent = "Discover more creative ideas";
         modalTitle.textContent = "Follow Teralu Originals on Instagram";
-        modalDesc.textContent = "Follow us for fresh AI photo ideas and festival collections. Return here to copy, or skip and copy now.";
+        modalDesc.textContent = "Discover fresh AI photo ideas and follow if you enjoy them. Return here to copy your prompt.";
         visitLink.textContent = "◎ Follow on Instagram";
         visitLink.href = INSTAGRAM_URL;
         visitLink.className = "btn btn-ig";
@@ -1109,7 +1163,8 @@
       addRipple(visitLink, e);
       if (!activePlatform) return;
       const flagKey = activePlatform === "yt" ? "teralu_yt" : "teralu_ig";
-      // Opening a social app does not verify a subscription or follow.
+      setFlag("teralu_visited_" + activePlatform);
+      // Visit intent only; not verification of subscription or follow.
       awaitingReturn = activePlatform;
       syncStatusChips();
       waitingPill.classList.add("show");
