@@ -1,48 +1,1189 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Christmas and New Year 2027 AI prompts from Teralu Originals.">
-  <title>Teralu Originals — Christmas &amp; New Year 2027 AI Prompts</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teralu Originals — Free Merry Christmas &amp; Happy New Year 2027 AI Prompts</title>
+  <meta name="description" content="Upload your photo in ChatGPT or Gemini and paste these free Merry Christmas and Happy New Year 2027 AI celebration prompts by Teralu Originals." />
+  <meta property="og:title" content="Free Merry Christmas &amp; Happy New Year 2027 AI Prompts" />
+  <meta property="og:description" content="Copy any celebration prompt, upload your selfie in ChatGPT or Gemini, and create festive portraits in seconds — by Teralu Originals." />
+  <meta property="og:type" content="website" />
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #f8f7f2; color: #192f29; font: 1rem/1.6 system-ui, sans-serif; }
-    header { background: #143d34; color: #fff; padding: clamp(2rem, 6vw, 4rem) 1.25rem; text-align: center; }
-    header p { margin: 0 0 .75rem; color: #f1d190; font-weight: 700; }
-    h1 { font: 700 clamp(2rem, 6vw, 3.5rem)/1.15 Georgia, serif; max-width: 800px; margin: auto; }
-    main { max-width: 760px; padding: 2rem 1.25rem 3rem; margin: auto; }
-    h2 { font-size: 1.25rem; }
-    article { background: white; border: 1px solid #dddcd3; border-radius: 16px; padding: clamp(1.25rem, 4vw, 2rem); box-shadow: 0 8px 24px #173d3410; }
-    h3 { margin: 0 0 .75rem; font-size: 1.3rem; }
-    article p { overflow-wrap: anywhere; }
-    button { border: 0; border-radius: 8px; padding: .75rem 1.2rem; font: inherit; font-weight: 600; color: #fff; background: #143d34; cursor: pointer; }
-    button:focus-visible { outline: 3px solid #af780c; outline-offset: 3px; }
-    footer { text-align: center; color: #53665e; padding: 1rem 1.25rem; }
+    :root {
+      --bg: #07090f;
+      --surface: rgba(18, 23, 36, 0.8);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #fbbf24;
+      --rose: #e11d48;
+      --green: #10b981;
+      --ig-grad: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(225, 29, 72, 0.22), transparent 36%),
+        radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding: 20px 16px 64px;
+    }
+
+    #ambientCanvas,
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambientCanvas { z-index: 0; opacity: 0.7; }
+    #confettiCanvas { z-index: 300; }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 18px 8px 10px;
+      animation: fadeDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.13);
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulseDot 1.8s infinite;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 15%, #fde68a 60%, #fb7185 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 580px;
+      margin: 0 auto 18px;
+    }
+
+    .status-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, color 0.3s, background 0.3s;
+    }
+    .status-chip.done {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+      color: #a7f3d0;
+      animation: popChip 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .steps-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 16px;
+      padding: 13px 18px;
+      max-width: 740px;
+      margin: 0 auto 24px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+    .step-item { display: inline-flex; align-items: center; gap: 8px; }
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(244, 63, 94, 0.2);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .tab {
+      background: var(--surface);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tab:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.26); }
+    .tab:active { transform: scale(0.95); }
+    .tab.active {
+      background: linear-gradient(135deg, #e11d48, #f97316);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.4);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      backdrop-filter: blur(16px);
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.45s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+    }
+    .card.visible { opacity: 1; transform: translateY(0) scale(1); }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(251, 191, 36, 0.42);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.48);
+    }
+
+    .media-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: linear-gradient(145deg, #161d2f, #0d1220);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .media-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card:hover .media-wrap img { transform: scale(1.06); }
+    .media-gradient {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 36%;
+      background: linear-gradient(to top, rgba(7, 9, 15, 0.9), transparent);
+      pointer-events: none;
+    }
+    .tag-floating {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(7, 9, 15, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--gold);
+      backdrop-filter: blur(8px);
+    }
+    .zoom-hint {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(7, 9, 15, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s ease;
+    }
+    .media-wrap:hover .zoom-hint { transform: scale(1.12); }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .card h2 { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
+    .prompt-preview {
+      font-size: 0.83rem;
+      color: #94a3b8;
+      background: rgba(7, 9, 15, 0.68);
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      margin-top: auto;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.34);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+    .btn:hover::after { left: 140%; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(37, 99, 235, 0.48); }
+    .btn:active { transform: scale(0.96); }
+
+    .btn.copied {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.42);
+      animation: popBtn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .btn-yt {
+      background: linear-gradient(135deg, #dc2626, #ef4444);
+      box-shadow: 0 10px 28px rgba(239, 68, 68, 0.42);
+      animation: pulseGlowRed 2.1s infinite;
+    }
+    .btn-ig {
+      background: var(--ig-grad);
+      box-shadow: 0 10px 28px rgba(221, 42, 123, 0.42);
+      animation: pulseGlowIg 2.1s infinite;
+    }
+    .btn-celebrate {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.48);
+      animation: pulseGlowGreen 1.8s infinite;
+    }
+    .btn-ghost {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      box-shadow: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 10px 14px;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); box-shadow: none; }
+
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out;
+      pointer-events: none;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.82);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      position: relative;
+      background: linear-gradient(180deg, #182034 0%, #101522 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      max-width: 400px;
+      width: 100%;
+      padding: 28px 22px 22px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+      transform: translateY(22px) scale(0.94);
+      transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backdrop.open .modal { transform: translateY(0) scale(1); }
+    .modal.celebration-mode {
+      border-color: rgba(251, 191, 36, 0.58);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.24), 0 28px 75px rgba(251, 191, 36, 0.2);
+    }
+
+    .emblem-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+    .emblem-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px dashed rgba(251, 191, 36, 0.45);
+      animation: spinSlow 10s linear infinite;
+    }
+    .emblem-svg {
+      width: 68px;
+      height: 68px;
+      animation: springPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .check-path {
+      stroke-dasharray: 60;
+      stroke-dashoffset: 60;
+      animation: drawCheck 0.55s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .spark { transform-origin: center; animation: twinkle 1.2s ease-in-out infinite alternate; }
+
+    .modal-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .modal h3 { font-size: 1.32rem; font-weight: 800; margin-bottom: 8px; line-height: 1.25; }
+    .modal p { font-size: 0.92rem; color: #cbd5e1; margin-bottom: 18px; }
+
+    .waiting-pill {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .waiting-pill.show { display: flex; }
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(253, 230, 138, 0.3);
+      border-top-color: #fde68a;
+      border-radius: 50%;
+      animation: spinSlow 0.8s linear infinite;
+    }
+    .modal-close {
+      margin-top: 12px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      cursor: pointer;
+      padding: 6px 12px;
+    }
+    .modal-close:hover { color: #fff; }
+
+    .lightbox-card {
+      max-width: 440px;
+      width: 100%;
+      background: #101522;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      overflow: hidden;
+      transform: scale(0.94);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .backdrop.open .lightbox-card { transform: scale(1); }
+    .lightbox-card img { width: 100%; max-height: 62vh; object-fit: cover; display: block; }
+    .lightbox-body { padding: 16px; }
+    .lightbox-body h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .lightbox-prompt {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: rgba(7, 9, 15, 0.72);
+      padding: 10px;
+      border-radius: 10px;
+      max-height: 120px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: rgba(16, 185, 129, 0.96);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      z-index: 350;
+      transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    footer { text-align: center; margin-top: 46px; color: var(--muted); font-size: 0.84rem; }
+    .social-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.84rem;
+      transition: transform 0.2s ease;
+    }
+    .social-pill:hover { transform: translateY(-2px); }
+    .social-pill.yt { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.45); }
+    .social-pill.ig { background: rgba(221, 42, 123, 0.2); border: 1px solid rgba(221, 42, 123, 0.45); }
+    .copyright { user-select: none; cursor: pointer; opacity: 0.8; }
+
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.65; } }
+    @keyframes popChip { 0% { transform: scale(0.85); } 60% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    @keyframes popBtn { 0% { transform: scale(0.92); } 55% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    @keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }
+    @keyframes springPop { 0% { transform: scale(0.3) rotate(-18deg); opacity: 0; } 70% { transform: scale(1.12) rotate(5deg); opacity: 1; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes twinkle { from { transform: scale(0.75); opacity: 0.55; } to { transform: scale(1.2); opacity: 1; } }
+    @keyframes pulseGlowRed { 0%, 100% { box-shadow: 0 8px 24px rgba(239, 68, 68, 0.35); } 50% { box-shadow: 0 10px 34px rgba(239, 68, 68, 0.68); } }
+    @keyframes pulseGlowIg { 0%, 100% { box-shadow: 0 8px 24px rgba(221, 42, 123, 0.35); } 50% { box-shadow: 0 10px 34px rgba(221, 42, 123, 0.68); } }
+    @keyframes pulseGlowGreen { 0%, 100% { box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4); } 50% { box-shadow: 0 12px 36px rgba(16, 185, 129, 0.72); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <header><p>Teralu Originals</p><h1>Christmas &amp; New Year 2027 AI Prompts</h1></header>
-  <main>
-    <h2>Sample prompt</h2>
-    <article>
-      <h3>A magical Christmas evening</h3>
-      <p id="prompt">Create a cinematic festive portrait with warm golden fairy lights, a decorated Christmas tree, soft snowfall and a cozy holiday atmosphere. Use natural colors, realistic details and a vertical 9:16 composition.</p>
-      <button id="copy" type="button">Copy prompt</button>
-      <span id="status" role="status"></span>
-    </article>
-  </main>
-  <footer>© 2027 Teralu Originals</footer>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        Teralu Originals Festival Drop
+      </div>
+      <h1>Merry Christmas &amp; Happy New Year 2027 AI Prompts</h1>
+      <p>Upload your selfie in ChatGPT or Gemini, paste any festive celebration prompt below, and generate your holiday portrait in seconds.</p>
+
+      <div class="status-strip" aria-label="Unlock progress">
+        <span id="ytChip" class="status-chip">▶ YouTube: Step 1</span>
+        <span id="igChip" class="status-chip">◎ Instagram: Step 2</span>
+      </div>
+
+      <div class="steps-bar">
+        <span class="step-item"><span class="step-num">1</span> Copy a prompt</span>
+        <span class="step-item"><span class="step-num">2</span> Open ChatGPT or Gemini</span>
+        <span class="step-item"><span class="step-num">3</span> Upload clear selfie &amp; paste</span>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-filter="all">All Celebrations (8)</button>
+      <button class="tab" data-filter="christmas">🎄 Christmas (4)</button>
+      <button class="tab" data-filter="newyear">🎆 New Year 2027 (4)</button>
+    </div>
+
+    <main id="grid" class="grid"></main>
+
+    <footer>
+      <div class="social-row">
+        <a class="social-pill yt" href="https://www.youtube.com/@teraluoriginals" target="_blank" rel="noopener noreferrer">▶ YouTube @teraluoriginals</a>
+        <a class="social-pill ig" href="https://www.instagram.com/teraluoriginals/" target="_blank" rel="noopener noreferrer">◎ Instagram @teraluoriginals</a>
+      </div>
+      <div id="copyrightReset" class="copyright" title="Double-tap to reset test flags">
+        © 2026 Teralu Originals • Merry Christmas &amp; Happy New Year 2027
+      </div>
+    </footer>
+  </div>
+
+  <!-- Support & One-Time Return Celebration Modal -->
+  <div id="modalBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div id="modalBox" class="modal">
+      <div id="modalEmblem" class="emblem-wrap"></div>
+      <span id="modalKicker" class="modal-kicker"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+
+      <div id="waitingPill" class="waiting-pill">
+        <span class="spinner"></span>
+        <span>Come back to this tab after visiting to unlock your celebration!</span>
+      </div>
+
+      <a id="visitLink" class="btn" target="_blank" rel="noopener noreferrer"></a>
+      <button id="manualBackBtn" class="btn btn-ghost" style="display:none;">I'm Back — Claim &amp; Unlock ✨</button>
+      <button id="copyNowBtn" class="btn btn-celebrate" style="display:none;">Copy Prompt Now ✨</button>
+      <button id="closeModal" class="modal-close">Maybe later</button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Image Lightbox -->
+  <div id="lightboxBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div class="lightbox-card">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-body">
+        <h3 id="lightboxTitle"></h3>
+        <div id="lightboxPrompt" class="lightbox-prompt"></div>
+        <button id="lightboxCopyBtn" class="btn">Copy This Prompt</button>
+        <button id="closeLightbox" class="btn btn-ghost">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">Prompt copied! Paste in ChatGPT or Gemini ✨</div>
+
   <script>
-    document.getElementById('copy').addEventListener('click', async () => {
-      const status = document.getElementById('status');
+    const YOUTUBE_URL = "https://www.youtube.com/@teraluoriginals";
+    const INSTAGRAM_URL = "https://www.instagram.com/teraluoriginals/";
+
+    /* 1-to-1 matched with the 8 generated Christmas & New Year 2027 celebration images */
+    const PROMPTS = [
+      {
+        id: "xmas-1",
+        category: "christmas",
+        badge: "Merry Christmas",
+        title: "Merry Christmas Gifts & Santa Hat",
+        image: "images/xmas-1.png",
+        prompt: "Keep the exact face, skin tone, hairstyle, and natural smile of the person in the uploaded photo. Do not alter their facial identity. Dress them in a festive red patterned knit Christmas sweater and a red-and-white Santa hat, holding wrapped green and gold Christmas gift boxes with ribbons in front of a richly decorated Christmas tree with red ornaments and warm golden fairy lights. Place a bright glowing warm-white neon sign reading \"Merry Christmas\" clearly visible in the background, warm festive bokeh, crisp DSLR celebration portrait."
+      },
+      {
+        id: "xmas-2",
+        category: "christmas",
+        badge: "Happy Christmas",
+        title: "Happy Christmas Snow & Giant Tree",
+        image: "images/xmas-2.png",
+        prompt: "Keep the exact face, features, and joyful smile of the person in the uploaded photo. Dress them in a stylish crimson red winter coat with white faux-fur trim, standing outdoors in gentle falling snow beside a giant glowing Christmas tree decorated with red velvet bows, ornaments, golden fairy lights, and wrapped presents stacked below. Show a bright glowing holiday light sign reading \"Happy Christmas\" shining clearly in the festive night market background behind them, vibrant photorealistic Christmas celebration photography."
+      },
+      {
+        id: "xmas-3",
+        category: "christmas",
+        badge: "Merry Christmas",
+        title: "Merry Christmas Fireplace Party",
+        image: "images/xmas-3.png",
+        prompt: "Keep the exact face, skin tone, and hairstyle of the person in the uploaded photo. Place them inside a cozy decorated Christmas living room with a glowing brick fireplace, red velvet stockings, candy canes, wrapped presents, and a tall Christmas tree covered in golden lights and red baubles. Wearing a stylish red-and-white snowflake Christmas jacket and a Santa hat, with a glowing golden cursive neon sign reading \"Merry Christmas\" mounted on the brick wall behind them, warm festive lighting, realistic DSLR portrait."
+      },
+      {
+        id: "xmas-4",
+        category: "christmas",
+        badge: "Merry Christmas",
+        title: "Merry Christmas Golden Starlight",
+        image: "images/xmas-4.png",
+        prompt: "Keep the exact face, features, and joyful expression of the person in the uploaded photo. Wearing a festive emerald green knit winter sweater and a red-and-white Santa hat, holding a glowing golden Christmas star ornament near a brightly lit Christmas tree covered in red baubles and fairy lights. Place a large glowing warm-white cursive neon sign reading \"Merry Christmas\" clearly visible in the softly blurred background, magical warm holiday celebration portrait, natural skin texture."
+      },
+      {
+        id: "ny-1",
+        category: "newyear",
+        badge: "New Year 2027",
+        title: "Happy New Year 2027 Rooftop Fireworks",
+        image: "images/ny-1.png",
+        prompt: "Keep the exact face, features, and hairstyle of the person in the uploaded photo. Standing on a lively modern city rooftop party terrace at midnight celebrating New Year 2027, wearing a sharp black blazer over a crisp white shirt, with huge golden and colorful fireworks exploding across the night sky behind them. Display a bright glowing golden neon light sign reading \"Happy New Year 2027\" clearly behind them, shimmering gold confetti floating in the air, festive party bokeh, cinematic DSLR photography."
+      },
+      {
+        id: "ny-2",
+        category: "newyear",
+        badge: "New Year 2027",
+        title: "Happy New Year 2027 Gold Balloons Party",
+        image: "images/ny-2.png",
+        prompt: "Keep the exact face, features, and joyful smile of the person in the uploaded photo. Celebrating at a glamorous luxury New Year party wearing a sparkling black-and-gold evening party outfit, surrounded by shiny metallic gold and black balloons, warm chandelier bokeh lights, and falling gold confetti. Place a bright glowing neon wall sign reading \"Happy New Year 2027\" clearly visible on a greenery backdrop behind them, crisp vibrant DSLR night party portrait."
+      },
+      {
+        id: "ny-3",
+        category: "newyear",
+        badge: "New Year 2027",
+        title: "Happy New Year 2027 Confetti Blast",
+        image: "images/ny-3.png",
+        prompt: "Keep the exact face, skin tone, and energetic smile of the person in the uploaded photo. Wearing a trendy dark party jacket at a vibrant midnight New Year celebration with shimmering gold and silver confetti bursting through the air around them. Show a bright glowing neon party stage sign reading \"HAPPY NEW YEAR 2027\" behind them with warm party spotlights and festive bokeh crowd lights, crisp high-shutter celebration photography."
+      },
+      {
+        id: "ny-4",
+        category: "newyear",
+        badge: "New Year 2027",
+        title: "Happy New Year 2027 Terrace Fireworks",
+        image: "images/ny-4.png",
+        prompt: "Keep the exact face, features, and bright smile of the person in the uploaded photo. Standing on an open city terrace at midnight wearing a stylish midnight-blue festive outfit with subtle gold embroidery, massive golden fireworks bursting across the night sky behind them and a glowing golden marquee light display reading \"Happy New Year 2027\" framed with fairy lights behind them, floating golden confetti sparkles, photorealistic night celebration portrait."
+      }
+    ];
+
+    /* Safe localStorage flags (2 visit flags + 2 one-time celebration flags) */
+    const memStore = {
+      teralu_yt: false,
+      teralu_ig: false,
+      teralu_yt_celebrated: false,
+      teralu_ig_celebrated: false
+    };
+    function getFlag(key) {
+      try { return localStorage.getItem(key) === "true"; } catch { return !!memStore[key]; }
+    }
+    function setFlag(key) {
+      memStore[key] = true;
+      try { localStorage.setItem(key, "true"); } catch {}
+    }
+    function clearAllFlags() {
+      Object.keys(memStore).forEach(k => {
+        memStore[k] = false;
+        try { localStorage.removeItem(k); } catch {}
+      });
+      syncStatusChips();
+    }
+
+    async function copyText(text) {
       try {
-        await navigator.clipboard.writeText(document.getElementById('prompt').textContent);
-        status.textContent = ' Prompt copied.';
+        await navigator.clipboard.writeText(text);
       } catch {
-        status.textContent = ' Please select and copy the prompt manually.';
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    const SVG_ICONS = {
+      yt: `
+        <div class="emblem-ring" style="border-color: rgba(239,68,68,0.45);"></div>
+        <svg class="emblem-svg" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="34" fill="rgba(239,68,68,0.16)" stroke="#ef4444" stroke-width="2.5"/>
+          <polygon points="34,27 56,40 34,53" fill="#ffffff"/>
+        </svg>`,
+      ig: `
+        <div class="emblem-ring" style="border-color: rgba(221,42,123,0.48);"></div>
+        <svg class="emblem-svg" viewBox="0 0 80 80" fill="none">
+          <defs>
+            <linearGradient id="igStroke" x1="12" y1="68" x2="68" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f58529"/>
+              <stop offset="50%" stop-color="#dd2a7b"/>
+              <stop offset="100%" stop-color="#8134af"/>
+            </linearGradient>
+          </defs>
+          <rect x="17" y="17" width="46" height="46" rx="14" stroke="url(#igStroke)" stroke-width="4" fill="rgba(221,42,123,0.14)"/>
+          <circle cx="40" cy="40" r="11" stroke="#ffffff" stroke-width="3.5"/>
+          <circle cx="53.5" cy="26.5" r="2.8" fill="#fde68a"/>
+        </svg>`,
+      celebrate: `
+        <div class="emblem-ring"></div>
+        <svg class="emblem-svg" viewBox="0 0 90 90" fill="none">
+          <circle cx="45" cy="45" r="32" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="3.5"/>
+          <path class="check-path" d="M30 46 L41 56 L61 34" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="spark" d="M45 4 L47 11 L54 13 L47 15 L45 22 L43 15 L36 13 L43 11 Z" fill="#fbbf24"/>
+          <circle class="spark" cx="76" cy="24" r="3.5" fill="#f43f5e"/>
+          <circle class="spark" cx="14" cy="26" r="3" fill="#38bdf8"/>
+          <circle class="spark" cx="74" cy="68" r="3" fill="#fbbf24"/>
+        </svg>`
+    };
+
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const cCtx = confettiCanvas.getContext("2d");
+    const ambientCanvas = document.getElementById("ambientCanvas");
+    const aCtx = ambientCanvas.getContext("2d");
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    function resizeCanvases() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+    }
+
+    function launchConfetti(theme = "yt", burstCount = 150) {
+      const palettes = {
+        yt: ["#ef4444", "#fbbf24", "#ffffff", "#10b981", "#fde68a"],
+        ig: ["#f58529", "#dd2a7b", "#8134af", "#fbbf24", "#ffffff"],
+        mini: ["#10b981", "#fbbf24", "#f43f5e", "#ffffff"]
+      };
+      const colors = palettes[theme] || palettes.yt;
+      const origins = theme === "mini"
+        ? [{ x: window.innerWidth * 0.5, y: window.innerHeight * 0.65 }]
+        : [
+            { x: window.innerWidth * 0.5, y: window.innerHeight * 0.42 },
+            { x: window.innerWidth * 0.18, y: window.innerHeight * 0.58 },
+            { x: window.innerWidth * 0.82, y: window.innerHeight * 0.58 }
+          ];
+
+      origins.forEach((origin, idx) => {
+        const count = Math.floor(burstCount / origins.length);
+        setTimeout(() => {
+          for (let i = 0; i < count; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const speed = (theme === "mini" ? 3 : 5) + Math.random() * 9;
+            confettiPieces.push({
+              x: origin.x,
+              y: origin.y,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed - (theme === "mini" ? 3 : 6),
+              size: 5 + Math.random() * 6,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rotation: Math.random() * 360,
+              vr: (Math.random() - 0.5) * 14,
+              life: 1,
+              decay: 0.011 + Math.random() * 0.01,
+              shape: Math.random() > 0.35 ? "rect" : "circle"
+            });
+          }
+          if (!confettiRunning) {
+            confettiRunning = true;
+            requestAnimationFrame(stepConfetti);
+          }
+        }, idx * 140);
+      });
+    }
+
+    function stepConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces = confettiPieces.filter(p => p.life > 0);
+      for (const p of confettiPieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.24;
+        p.vx *= 0.985;
+        p.rotation += p.vr;
+        p.life -= p.decay;
+
+        cCtx.save();
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.translate(p.x, p.y);
+        cCtx.rotate((p.rotation * Math.PI) / 180);
+        cCtx.fillStyle = p.color;
+        if (p.shape === "rect") {
+          cCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+        } else {
+          cCtx.beginPath();
+          cCtx.arc(0, 0, p.size * 0.42, 0, Math.PI * 2);
+          cCtx.fill();
+        }
+        cCtx.restore();
+      }
+      if (confettiPieces.length > 0) {
+        requestAnimationFrame(stepConfetti);
+      } else {
+        confettiRunning = false;
+      }
+    }
+
+    const ambientDots = Array.from({ length: 38 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: 1 + Math.random() * 2.4,
+      vy: 0.25 + Math.random() * 0.55,
+      vx: (Math.random() - 0.5) * 0.35,
+      gold: Math.random() > 0.5
+    }));
+
+    function animateAmbient() {
+      aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      for (const d of ambientDots) {
+        d.y += d.vy;
+        d.x += d.vx;
+        if (d.y > ambientCanvas.height + 10) {
+          d.y = -10;
+          d.x = Math.random() * ambientCanvas.width;
+        }
+        aCtx.beginPath();
+        aCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        aCtx.fillStyle = d.gold ? "rgba(251, 191, 36, 0.45)" : "rgba(255, 255, 255, 0.38)";
+        aCtx.fill();
+      }
+      requestAnimationFrame(animateAmbient);
+    }
+
+    resizeCanvases();
+    window.addEventListener("resize", resizeCanvases);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      requestAnimationFrame(animateAmbient);
+    }
+
+    const grid = document.getElementById("grid");
+    const ytChip = document.getElementById("ytChip");
+    const igChip = document.getElementById("igChip");
+    const backdrop = document.getElementById("modalBackdrop");
+    const modalBox = document.getElementById("modalBox");
+    const modalEmblem = document.getElementById("modalEmblem");
+    const modalKicker = document.getElementById("modalKicker");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const waitingPill = document.getElementById("waitingPill");
+    const visitLink = document.getElementById("visitLink");
+    const manualBackBtn = document.getElementById("manualBackBtn");
+    const copyNowBtn = document.getElementById("copyNowBtn");
+    const closeModal = document.getElementById("closeModal");
+    const toast = document.getElementById("toast");
+
+    const lightboxBackdrop = document.getElementById("lightboxBackdrop");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxPrompt = document.getElementById("lightboxPrompt");
+    const lightboxCopyBtn = document.getElementById("lightboxCopyBtn");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    let pendingPrompt = "";
+    let pendingButton = null;
+    let activePlatform = null;
+    let awaitingReturn = null;
+    let toastTimer = null;
+
+    function syncStatusChips() {
+      const ytDone = getFlag("teralu_yt");
+      const igDone = getFlag("teralu_ig");
+      ytChip.classList.toggle("done", ytDone);
+      ytChip.textContent = ytDone ? "✓ YouTube Connected" : "▶ YouTube: Step 1";
+      igChip.classList.toggle("done", igDone);
+      igChip.textContent = igDone ? "✓ Instagram Connected" : "◎ Instagram: Step 2";
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function addRipple(btn, evt) {
+      if (!btn || !evt) return;
+      const rect = btn.getBoundingClientRect();
+      const span = document.createElement("span");
+      const size = Math.max(rect.width, rect.height);
+      span.className = "ripple";
+      span.style.width = span.style.height = size + "px";
+      span.style.left = (evt.clientX - rect.left - size / 2) + "px";
+      span.style.top = (evt.clientY - rect.top - size / 2) + "px";
+      btn.appendChild(span);
+      setTimeout(() => span.remove(), 580);
+    }
+
+    function markButtonCopied(btn) {
+      if (!btn) return;
+      const original = btn.dataset.label || "Copy Prompt";
+      btn.textContent = "Copied ✓";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove("copied");
+      }, 2200);
+    }
+
+    function openVisitModal(platform) {
+      activePlatform = platform;
+      awaitingReturn = null;
+      modalBox.classList.remove("celebration-mode");
+      waitingPill.classList.remove("show");
+      manualBackBtn.style.display = "none";
+      copyNowBtn.style.display = "none";
+      visitLink.style.display = "inline-flex";
+
+      if (platform === "yt") {
+        modalEmblem.innerHTML = SVG_ICONS.yt;
+        modalKicker.textContent = "Step 1 of 2 • Free Festival Prompts";
+        modalTitle.textContent = "Visit Teralu Originals on YouTube";
+        modalDesc.textContent = "Check out Teralu Originals on YouTube, then come right back here to unlock and copy your prompt.";
+        visitLink.textContent = "▶ Open YouTube Channel";
+        visitLink.href = YOUTUBE_URL;
+        visitLink.className = "btn btn-yt";
+      } else {
+        modalEmblem.innerHTML = SVG_ICONS.ig;
+        modalKicker.textContent = "Final Step • Unlock Unlimited Copy";
+        modalTitle.textContent = "Visit Teralu Originals on Instagram";
+        modalDesc.textContent = "Check out our Instagram for more Christmas & New Year 2027 drops, then return for instant copying.";
+        visitLink.textContent = "◎ Open Instagram Page";
+        visitLink.href = INSTAGRAM_URL;
+        visitLink.className = "btn btn-ig";
+      }
+      backdrop.classList.add("open");
+    }
+
+    function showCelebration(platform) {
+      const celebKey = platform === "yt" ? "teralu_yt_celebrated" : "teralu_ig_celebrated";
+      const firstTimeCelebration = !getFlag(celebKey);
+
+      modalBox.classList.add("celebration-mode");
+      waitingPill.classList.remove("show");
+      visitLink.style.display = "none";
+      manualBackBtn.style.display = "none";
+      copyNowBtn.style.display = "inline-flex";
+      modalEmblem.innerHTML = SVG_ICONS.celebrate;
+
+      if (platform === "yt") {
+        modalKicker.textContent = "🎉 Congratulations!";
+        modalTitle.textContent = "Merry Christmas & Welcome!";
+        modalDesc.textContent = "Thank you for visiting Teralu Originals on YouTube. Your prompt is unlocked and ready to copy!";
+      } else {
+        modalKicker.textContent = "🎆 All-Access Unlocked!";
+        modalTitle.textContent = "Happy New Year 2027!";
+        modalDesc.textContent = "Thank you for supporting both YouTube & Instagram. Enjoy unlimited one-tap copying across every prompt!";
+      }
+
+      syncStatusChips();
+
+      if (firstTimeCelebration) {
+        setFlag(celebKey);
+        launchConfetti(platform, 165);
+        if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
+      }
+    }
+
+    visitLink.addEventListener("click", (e) => {
+      addRipple(visitLink, e);
+      if (!activePlatform) return;
+      const flagKey = activePlatform === "yt" ? "teralu_yt" : "teralu_ig";
+      setFlag(flagKey);
+      awaitingReturn = activePlatform;
+      syncStatusChips();
+      waitingPill.classList.add("show");
+      manualBackBtn.style.display = "inline-flex";
+    });
+
+    function handleUserReturn() {
+      if (!awaitingReturn || !backdrop.classList.contains("open")) return;
+      const returnedFrom = awaitingReturn;
+      awaitingReturn = null;
+      showCelebration(returnedFrom);
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") handleUserReturn();
+    });
+    window.addEventListener("focus", handleUserReturn);
+
+    manualBackBtn.addEventListener("click", (e) => {
+      addRipple(manualBackBtn, e);
+      handleUserReturn();
+    });
+
+    copyNowBtn.addEventListener("click", async (e) => {
+      addRipple(copyNowBtn, e);
+      await copyText(pendingPrompt);
+      markButtonCopied(pendingButton);
+      backdrop.classList.remove("open");
+      launchConfetti("mini", 42);
+      showToast("Prompt copied! Paste in ChatGPT or Gemini ✨");
+    });
+
+    closeModal.addEventListener("click", () => {
+      awaitingReturn = null;
+      backdrop.classList.remove("open");
+    });
+
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) {
+        awaitingReturn = null;
+        backdrop.classList.remove("open");
       }
     });
+
+    function handleCopyClick(promptText, btn, evt) {
+      addRipple(btn, evt);
+      pendingPrompt = promptText;
+      pendingButton = btn;
+
+      if (!getFlag("teralu_yt")) {
+        openVisitModal("yt");
+        return;
+      }
+      if (!getFlag("teralu_ig")) {
+        openVisitModal("ig");
+        return;
+      }
+
+      copyText(promptText).then(() => {
+        markButtonCopied(btn);
+        launchConfetti("mini", 32);
+        showToast("Prompt copied! Paste in ChatGPT or Gemini ✨");
+      });
+    }
+
+    let activeLightboxPrompt = "";
+    function openLightbox(item) {
+      activeLightboxPrompt = item.prompt;
+      lightboxImg.src = item.image;
+      lightboxImg.alt = item.title;
+      lightboxTitle.textContent = item.title;
+      lightboxPrompt.textContent = item.prompt;
+      lightboxBackdrop.classList.add("open");
+    }
+    closeLightbox.addEventListener("click", () => lightboxBackdrop.classList.remove("open"));
+    lightboxBackdrop.addEventListener("click", (e) => {
+      if (e.target === lightboxBackdrop) lightboxBackdrop.classList.remove("open");
+    });
+    lightboxCopyBtn.addEventListener("click", (e) => {
+      lightboxBackdrop.classList.remove("open");
+      handleCopyClick(activeLightboxPrompt, lightboxCopyBtn, e);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    function render(filter = "all") {
+      grid.innerHTML = "";
+      const list = PROMPTS.filter(item => filter === "all" || item.category === filter);
+
+      list.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.style.transitionDelay = `${index * 60}ms`;
+        card.innerHTML = `
+          <div class="media-wrap" title="Tap to enlarge preview">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            <div class="media-gradient"></div>
+            <span class="tag-floating">${item.badge}</span>
+            <span class="zoom-hint" aria-hidden="true">⤢</span>
+          </div>
+          <div class="card-body">
+            <h2>${item.title}</h2>
+            <div class="prompt-preview">${item.prompt}</div>
+            <button class="btn" data-label="Copy Prompt">Copy Prompt</button>
+          </div>
+        `;
+
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => {
+          img.style.display = "none";
+          card.querySelector(".media-wrap").insertAdjacentHTML(
+            "afterbegin",
+            `<div style="height:100%;display:grid;place-items:center;padding:20px;text-align:center;color:#94a3b8;font-size:0.85rem;">Upload <strong>${item.image}</strong> to show preview</div>`
+          );
+        });
+
+        card.querySelector(".media-wrap").addEventListener("click", () => openLightbox(item));
+        const btn = card.querySelector("button");
+        btn.addEventListener("click", (e) => handleCopyClick(item.prompt, btn, e));
+
+        grid.appendChild(card);
+        observer.observe(card);
+      });
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        render(tab.dataset.filter);
+      });
+    });
+
+    document.getElementById("copyrightReset").addEventListener("dblclick", () => {
+      clearAllFlags();
+      showToast("Demo flags reset! Tap Copy to test YouTube & Instagram celebrations.");
+    });
+
+    syncStatusChips();
+    render();
   </script>
 </body>
 </html>
