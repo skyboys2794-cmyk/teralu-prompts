@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Christmas and New Year 2027 AI prompts from Teralu Originals.">
+  <title>Teralu Originals — Christmas &amp; New Year 2027 AI Prompts</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f8f7f2; color: #192f29; font: 1rem/1.6 system-ui, sans-serif; }
+    header { background: #143d34; color: #fff; padding: clamp(2rem, 6vw, 4rem) 1.25rem; text-align: center; }
+    header p { margin: 0 0 .75rem; color: #f1d190; font-weight: 700; }
+    h1 { font: 700 clamp(2rem, 6vw, 3.5rem)/1.15 Georgia, serif; max-width: 800px; margin: auto; }
+    main { max-width: 760px; padding: 2rem 1.25rem 3rem; margin: auto; }
+    h2 { font-size: 1.25rem; }
+    article { background: white; border: 1px solid #dddcd3; border-radius: 16px; padding: clamp(1.25rem, 4vw, 2rem); box-shadow: 0 8px 24px #173d3410; }
+    h3 { margin: 0 0 .75rem; font-size: 1.3rem; }
+    article p { overflow-wrap: anywhere; }
+    button { border: 0; border-radius: 8px; padding: .75rem 1.2rem; font: inherit; font-weight: 600; color: #fff; background: #143d34; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #af780c; outline-offset: 3px; }
+    footer { text-align: center; color: #53665e; padding: 1rem 1.25rem; }
+  </style>
+</head>
+<body>
+  <header><p>Teralu Originals</p><h1>Christmas &amp; New Year 2027 AI Prompts</h1></header>
+  <main>
+    <h2>Sample prompt</h2>
+    <article>
+      <h3>A magical Christmas evening</h3>
+      <p id="prompt">Create a cinematic festive portrait with warm golden fairy lights, a decorated Christmas tree, soft snowfall and a cozy holiday atmosphere. Use natural colors, realistic details and a vertical 9:16 composition.</p>
+      <button id="copy" type="button">Copy prompt</button>
+      <span id="status" role="status"></span>
+    </article>
+  </main>
+  <footer>© 2027 Teralu Originals</footer>
+  <script>
+    document.getElementById('copy').addEventListener('click', async () => {
+      const status = document.getElementById('status');
+      try {
+        await navigator.clipboard.writeText(document.getElementById('prompt').textContent);
+        status.textContent = ' Prompt copied.';
+      } catch {
+        status.textContent = ' Please select and copy the prompt manually.';
+      }
+    });
+  </script>
+</body>
+</html>
