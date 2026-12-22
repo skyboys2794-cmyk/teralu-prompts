@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teralu Originals — Free Merry Christmas &amp; Happy New Year 2027 AI Prompts</title>
-  <meta name="description" content="Upload your photo in ChatGPT or Gemini and paste these free Merry Christmas and Happy New Year 2027 AI celebration prompts by Teralu Originals." />
-  <meta property="og:title" content="Free Merry Christmas &amp; Happy New Year 2027 AI Prompts" />
-  <meta property="og:description" content="Copy any celebration prompt, upload your selfie in ChatGPT or Gemini, and create festive portraits in seconds — by Teralu Originals." />
+  <title>Teralu Originals — Latest Trending AI Image Creation Prompts</title>
+  <meta name="description" content="Discover the latest AI image creation prompts, festive portraits and creative photo ideas. Free prompts for ChatGPT and Gemini." />
+  <meta property="og:title" content="Latest Trending AI Image Creation Prompts | Teralu Originals" />
+  <meta property="og:description" content="Explore featured AI photo transformations, Christmas and New Year 2027 collections. Copy free prompts and create your own images." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://teralu-prompts.netlify.app/" />
+  <meta property="og:site_name" content="Teralu Originals" />
+  <meta property="og:image" content="https://teralu-prompts.netlify.app/images/ny-1.png" />
+  <meta property="og:image:alt" content="New Year 2027 AI portrait example from Teralu Originals" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Latest Trending AI Image Creation Prompts | Teralu Originals" />
+  <meta name="twitter:description" content="Explore and copy free AI image prompts for ChatGPT and Gemini." />
+  <meta name="twitter:image" content="https://teralu-prompts.netlify.app/images/ny-1.png" />
+  <link rel="canonical" href="https://teralu-prompts.netlify.app/" />
   <style>
     :root {
       --bg: #07090f;
@@ -581,6 +590,13 @@
       #ambientCanvas{display:none}.studio-art{padding:10px}.studio-art strong{font-size:1rem}
     }
     @media(max-width:340px){.grid{grid-template-columns:1fr}}
+    .feature-hero{position:relative;overflow:hidden;border:1px solid #665033;border-radius:20px;min-height:210px;display:flex;align-items:center;margin:12px 0 20px;background:#191522}
+    .feature-hero img{position:absolute;right:0;top:0;width:65%;height:100%;object-fit:cover;object-position:center 35%}
+    .feature-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100e17 15%,rgba(16,14,23,.92) 35%,rgba(16,14,23,.12) 100%)}
+    .feature-copy{position:relative;z-index:1;padding:22px;width:72%}.feature-copy h2{font-size:clamp(1.45rem,4vw,2.4rem);line-height:1.15;margin:8px 0}.feature-copy p{color:#e1d9e9;font-size:.9rem;margin-bottom:12px}
+    .feature-kicker{color:#ffd477;font-size:.72rem;font-weight:800;letter-spacing:.08em}.feature-copy .btn{width:auto;min-height:44px;padding:10px 16px}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 8px}.section-heading h2{font-size:1.25rem}.share-action{border:1px solid #655777;border-radius:10px;background:#20182b;color:#f5eaff;min-height:44px;padding:8px 12px;cursor:pointer;font:inherit;font-size:.8rem}.card-share{width:100%;margin-top:6px}.feature-note{color:#b7a9c8;font-size:.78rem;margin-bottom:12px}
+    @media(max-width:600px){.feature-hero{min-height:190px}.feature-copy{padding:15px;width:80%}.feature-copy p{font-size:.8rem}.feature-hero img{width:70%}.section-heading h2{font-size:1.1rem}}
   </style>
 </head>
 <body>
@@ -593,7 +609,7 @@
         <span class="brand-dot"></span>
         Teralu Originals • AI Prompt Studio
       </div>
-      <h1>Discover your next AI masterpiece.</h1>
+      <h1>Latest AI Image Creation Prompts</h1>
       <p>Explore free creative prompts for ChatGPT and Gemini — portraits, festivals, fashion, digital art and more.</p>
 
       <div class="studio-note">Free prompts • No sign-up required</div><div class="status-strip" hidden style="display:none"><span id="ytChip"></span><span id="igChip"></span></div>
@@ -605,11 +621,12 @@
       </div>
     </header>
 
+    <section class="feature-hero" aria-label="Featured New Year collection"><img src="/images/ny-1.png" alt="New Year AI portrait example" fetchpriority="high"><div class="feature-copy"><span class="feature-kicker">✦ FEATURED NOW</span><h2>New Year 2027</h2><p>Make your next profile photo unforgettable.</p><button class="btn" id="featureExplore">Explore collection</button></div></section>
     <div class="studio-cta"><a href="https://www.youtube.com/@teraluoriginals" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a><a href="https://www.instagram.com/teraluoriginals/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a></div>
     <input class="studio-search" id="studioSearch" type="search" placeholder="Search portraits, festivals, fashion, art..." aria-label="Search prompts" />
     <p class="studio-note" id="studioCount" aria-live="polite"></p>
     <div class="tabs" role="tablist">
-      <button class="tab active" data-filter="all">Explore all</button>
+      <button class="tab active" data-filter="trending">🔥 Trending</button><button class="tab" data-filter="latest">Newly added</button><button class="tab" data-filter="all">Explore all</button>
       <button class="tab" data-filter="christmas">🎄 Christmas (4)</button>
       <button class="tab" data-filter="newyear">🎆 New Year 2027 (4)</button>
       <button class="tab" data-filter="portrait">Portraits</button>
@@ -620,7 +637,7 @@
       <button class="tab" data-filter="events">Occasions</button>
     </div>
 
-    <main id="grid" class="grid"></main>
+    <div class="section-heading"><h2 id="galleryHeading">🔥 Trending ideas</h2><button id="shareSite" class="share-action">Share website</button></div><p class="feature-note" id="galleryNote">Editor-selected seasonal ideas, not measured popularity.</p><main id="grid" class="grid"></main>
 
     <footer>
       <div class="social-row">
@@ -1201,32 +1218,35 @@
       return `/.netlify/images?url=${encodeURIComponent("/" + path)}&w=${width}&fm=webp&q=${quality}`;
     }
 
-    let currentFilter = "all";
+    let currentFilter = "trending";
     const studioSearch = document.getElementById("studioSearch");
     studioSearch.addEventListener("input", () => render(currentFilter));
-    function render(filter = "all") {
+    function render(filter = "trending") {
       currentFilter = filter;
       grid.innerHTML = "";
       const query = studioSearch.value.trim().toLowerCase();
-      const list = PROMPTS.filter(item => item.image && (filter === "all" || item.category === filter) && `${item.title} ${item.badge} ${item.prompt}`.toLowerCase().includes(query));
+      const list = PROMPTS.filter(item => item.image && (filter === "all" || (filter === "trending" && ["christmas","newyear"].includes(item.category)) || (filter === "latest" && item.id.startsWith("community-")) || item.category === filter) && `${item.title} ${item.badge} ${item.prompt}`.toLowerCase().includes(query));
       document.getElementById("studioCount").textContent = list.length ? `${list.length} illustrated prompts available` : "New illustrated prompts coming soon.";
 
+      document.getElementById("galleryHeading").textContent = filter === "trending" ? "🔥 Trending ideas" : filter === "latest" ? "Recently added" : "Explore prompts";
+      document.getElementById("galleryNote").textContent = filter === "trending" ? "Editor-selected seasonal ideas, not measured popularity." : "Free prompts • Tap any image to preview.";
       list.forEach((item, index) => {
         const card = document.createElement("article");
         card.className = "card";
+        card.id = item.id;
         card.style.transitionDelay = `${Math.min(index, 5) * 60}ms`;
         card.innerHTML = `
           <div class="media-wrap" title="Tap to enlarge preview">
             ${item.image ? `<img src="${optimizedImage(item.image, 640)}" srcset="${[320, 480, 640, 960].map(w => `${optimizedImage(item.image, w)} ${w}w`).join(", ")}" sizes="(max-width: 340px) calc(100vw - 20px), (max-width: 600px) calc(50vw - 15px), (max-width: 870px) 46vw, 345px" alt="${item.title}" loading="${index === 0 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "auto"}" decoding="async" />` : `<div class="studio-art"><strong>${item.title}</strong><small>Original prompt • create your own image</small></div>`}
             <div class="media-gradient"></div>
-            <span class="tag-floating">${item.badge}</span>
+            <span class="tag-floating">${filter === "trending" ? "🔥 Featured" : filter === "latest" ? "New" : item.badge}</span>
             <span class="zoom-hint" aria-hidden="true">⤢</span>
           </div>
           <div class="card-body">
             <h2>${item.title}</h2>
             ${item.source ? `<a href="${item.source}" target="_blank" rel="noopener noreferrer" style="color:#c4b5fd;font-size:.72rem">Source: Shuryne / MIT</a>` : ""}
             <div class="prompt-preview">${escapeStudioText(item.prompt)}</div>
-            <button class="btn" data-label="Copy Prompt">Copy Prompt</button>
+            <button class="btn" data-label="Copy Prompt">Copy Prompt</button><button class="share-action card-share">Share prompt</button>
           </div>
         `;
 
@@ -1248,6 +1268,7 @@
         const btn = card.querySelector("button");
         btn.addEventListener("click", (e) => handleCopyClick(item.prompt, btn, e));
 
+        card.querySelector(".card-share").addEventListener("click", () => shareStudio(item));
         grid.appendChild(card);
         observer.observe(card);
       });
@@ -1266,8 +1287,20 @@
       showToast("Demo flags reset! Tap Copy to test YouTube & Instagram celebrations.");
     });
 
+    async function shareStudio(item) {
+      const url = new URL(location.origin + "/");
+      if (item) url.searchParams.set("prompt", item.id);
+      const title = item ? item.title + " | Teralu Originals" : "Latest AI Image Creation Prompts | Teralu Originals";
+      const text = item ? "Try this free AI image creation prompt." : "Discover free AI image prompts for ChatGPT and Gemini.";
+      if (navigator.share) { try { await navigator.share({title,text,url:url.href}); return; } catch(e) { if(e.name === "AbortError") return; } }
+      window.open("https://wa.me/?text=" + encodeURIComponent(title + "\n" + text + "\n" + url.href), "_blank", "noopener,noreferrer");
+    }
+    document.getElementById("shareSite").addEventListener("click", () => shareStudio());
+    document.getElementById("featureExplore").addEventListener("click", () => { document.querySelector('[data-filter="newyear"]').click(); document.getElementById("galleryHeading").scrollIntoView({behavior:"smooth"}); });
     syncStatusChips();
-    render();
+    const sharedId = new URLSearchParams(location.search).get("prompt");
+    const sharedItem = PROMPTS.find(item => item.id === sharedId && item.image);
+    if (sharedItem) { document.querySelector('[data-filter="all"]').click(); openLightbox(sharedItem); } else render();
   </script>
 </body>
 </html>
