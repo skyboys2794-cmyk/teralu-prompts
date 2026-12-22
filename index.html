@@ -1081,10 +1081,8 @@
       modalBox.classList.remove("celebration-mode");
       waitingPill.classList.remove("show");
       manualBackBtn.style.display = "none";
-      copyNowBtn.style.display = "inline-flex";
-      const visitedBefore = getFlag("teralu_visited_" + platform);
-      copyNowBtn.textContent = visitedBefore ? "Skip & Copy Prompt" : "Continue without visiting";
-      closeModal.textContent = "Cancel";
+      copyNowBtn.style.display = "none";
+      closeModal.textContent = "Close";
       visitLink.style.display = "inline-flex";
 
       if (platform === "yt") {
@@ -1190,6 +1188,7 @@
     });
 
     copyNowBtn.addEventListener("click", async (e) => {
+      if (!modalBox.classList.contains("celebration-mode")) return;
       addRipple(copyNowBtn, e);
       try { await copyText(pendingPrompt); } catch { showToast("Copy failed. Please try again."); return; }
       recordCopy();
