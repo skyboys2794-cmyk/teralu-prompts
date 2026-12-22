@@ -561,6 +561,26 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
     .studio-search {display:block;width:min(680px,100%);margin:0 auto 18px;padding:14px 18px;border:1px solid #49405d;border-radius:14px;background:#14121e;color:#fff;font:inherit} .studio-note{text-align:center;color:var(--muted);margin:0 0 20px;font-size:.86rem} .studio-art{display:grid;place-content:center;text-align:center;padding:24px;height:100%;background:radial-gradient(ellipse at 25% 20%,#64409a,transparent 65%),radial-gradient(ellipse at 90% 80%,#8b4b35,transparent 65%),#131021;color:#fff} .studio-art strong{font-size:1.65rem;line-height:1.2} .studio-art small{color:#e4d5f7;margin-top:12px} .studio-cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 24px} .studio-cta a{color:#f3e8ff;text-decoration:none;border:1px solid #6b4d85;padding:9px 15px;border-radius:999px;background:#21182e}
+    @media(max-width:600px){
+      body{padding:12px 10px calc(28px + env(safe-area-inset-bottom));}
+      header{padding:10px 4px 6px} header h1{font-size:clamp(1.65rem,7vw,2.2rem)}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .card{min-width:0;border-radius:14px;backdrop-filter:none}
+      .card-body{padding:10px;gap:8px}.card h2{font-size:.92rem;overflow-wrap:anywhere}
+      .prompt-preview{font-size:.76rem;-webkit-line-clamp:2;padding:7px}
+      .btn{min-height:44px;padding:10px 6px;font-size:.82rem}
+      .tag-floating{font-size:.58rem;left:6px;top:6px;padding:4px 6px}
+      .zoom-hint{width:26px;height:26px;right:6px;top:6px}
+      .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:8px;padding:4px 2px 10px;scrollbar-width:thin;margin-bottom:12px}
+      .tab{flex:0 0 auto;min-height:44px;padding:8px 12px}
+      .studio-cta a{min-height:44px;display:flex;align-items:center;font-size:.85rem}
+      .studio-search{font-size:16px;min-height:48px}
+      .steps-bar{font-size:.76rem;gap:8px;padding:10px}
+      .backdrop{padding:10px}.lightbox-card,.modal{max-height:calc(100dvh - 24px);overflow-y:auto}
+      .lightbox-card img{max-height:48dvh;object-fit:contain}
+      #ambientCanvas{display:none}.studio-art{padding:10px}.studio-art strong{font-size:1rem}
+    }
+    @media(max-width:340px){.grid{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -592,7 +612,7 @@
     <input class="studio-search" id="studioSearch" type="search" placeholder="Search portraits, festivals, fashion, art..." aria-label="Search prompts" />
     <p class="studio-note" id="studioCount" aria-live="polite"></p>
     <div class="tabs" role="tablist">
-      <button class="tab active" data-filter="all">Explore all (32)</button>
+      <button class="tab active" data-filter="all">Explore all</button>
       <button class="tab" data-filter="christmas">🎄 Christmas (4)</button>
       <button class="tab" data-filter="newyear">🎆 New Year 2027 (4)</button>
       <button class="tab" data-filter="portrait">Portraits</button>
@@ -1044,6 +1064,27 @@
       }
     }
 
+    // Native app links are best-effort; HTTPS remains the universal fallback.
+    function openSocialApp(event, platform) {
+      if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) return;
+      event.preventDefault();
+      const web = platform === "yt" ? YOUTUBE_URL : INSTAGRAM_URL;
+      const android = /Android/i.test(navigator.userAgent);
+      if (android) {
+        const host = platform === "yt" ? "www.youtube.com/@teraluoriginals" : "www.instagram.com/teraluoriginals/";
+        const pkg = platform === "yt" ? "com.google.android.youtube" : "com.instagram.android";
+        location.href = "intent://" + host + "#Intent;scheme=https;package=" + pkg + ";S.browser_fallback_url=" + encodeURIComponent(web) + ";end";
+      } else {
+        let timer;
+        const cancel = () => { if (document.hidden) { clearTimeout(timer); document.removeEventListener("visibilitychange", cancel); } };
+        document.addEventListener("visibilitychange", cancel);
+        timer = setTimeout(() => { document.removeEventListener("visibilitychange", cancel); if (!document.hidden) location.href = web; }, 1600);
+        location.href = platform === "yt" ? "youtube://www.youtube.com/@teraluoriginals" : "instagram://user?username=teraluoriginals";
+      }
+    }
+    document.querySelectorAll('a[href*="youtube.com/@teraluoriginals"], a[href*="instagram.com/teraluoriginals"]').forEach(a => {
+      a.addEventListener("click", e => openSocialApp(e, a.href.includes("youtube.com") ? "yt" : "ig"));
+    });
     visitLink.addEventListener("click", (e) => {
       addRipple(visitLink, e);
       if (!activePlatform) return;
@@ -1053,6 +1094,7 @@
       syncStatusChips();
       waitingPill.classList.add("show");
       manualBackBtn.style.display = "inline-flex";
+      openSocialApp(e, activePlatform);
     });
 
     function handleUserReturn() {
@@ -1154,8 +1196,8 @@
       currentFilter = filter;
       grid.innerHTML = "";
       const query = studioSearch.value.trim().toLowerCase();
-      const list = PROMPTS.filter(item => (filter === "all" || item.category === filter) && `${item.title} ${item.badge} ${item.prompt}`.toLowerCase().includes(query));
-      document.getElementById("studioCount").textContent = `${list.length} prompts available`;
+      const list = PROMPTS.filter(item => item.image && (filter === "all" || item.category === filter) && `${item.title} ${item.badge} ${item.prompt}`.toLowerCase().includes(query));
+      document.getElementById("studioCount").textContent = list.length ? `${list.length} illustrated prompts available` : "New illustrated prompts coming soon.";
 
       list.forEach((item, index) => {
         const card = document.createElement("article");
@@ -1163,7 +1205,7 @@
         card.style.transitionDelay = `${Math.min(index, 5) * 60}ms`;
         card.innerHTML = `
           <div class="media-wrap" title="Tap to enlarge preview">
-            ${item.image ? `<img src="${optimizedImage(item.image, 640)}" srcset="${[320, 480, 640, 960].map(w => `${optimizedImage(item.image, w)} ${w}w`).join(", ")}" sizes="(max-width: 580px) calc(100vw - 32px), (max-width: 870px) 46vw, 345px" alt="${item.title}" loading="${index === 0 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "auto"}" decoding="async" />` : `<div class="studio-art"><strong>${item.title}</strong><small>Original prompt • create your own image</small></div>`}
+            ${item.image ? `<img src="${optimizedImage(item.image, 640)}" srcset="${[320, 480, 640, 960].map(w => `${optimizedImage(item.image, w)} ${w}w`).join(", ")}" sizes="(max-width: 340px) calc(100vw - 20px), (max-width: 600px) calc(50vw - 15px), (max-width: 870px) 46vw, 345px" alt="${item.title}" loading="${index === 0 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "auto"}" decoding="async" />` : `<div class="studio-art"><strong>${item.title}</strong><small>Original prompt • create your own image</small></div>`}
             <div class="media-gradient"></div>
             <span class="tag-floating">${item.badge}</span>
             <span class="zoom-hint" aria-hidden="true">⤢</span>
