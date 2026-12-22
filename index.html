@@ -560,6 +560,7 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
+    .studio-search {display:block;width:min(680px,100%);margin:0 auto 18px;padding:14px 18px;border:1px solid #49405d;border-radius:14px;background:#14121e;color:#fff;font:inherit} .studio-note{text-align:center;color:var(--muted);margin:0 0 20px;font-size:.86rem} .studio-art{display:grid;place-content:center;text-align:center;padding:24px;height:100%;background:radial-gradient(ellipse at 25% 20%,#64409a,transparent 65%),radial-gradient(ellipse at 90% 80%,#8b4b35,transparent 65%),#131021;color:#fff} .studio-art strong{font-size:1.65rem;line-height:1.2} .studio-art small{color:#e4d5f7;margin-top:12px} .studio-cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 24px} .studio-cta a{color:#f3e8ff;text-decoration:none;border:1px solid #6b4d85;padding:9px 15px;border-radius:999px;background:#21182e}
   </style>
 </head>
 <body>
@@ -570,10 +571,10 @@
     <header>
       <div class="brand-pill">
         <span class="brand-dot"></span>
-        Teralu Originals Festival Drop
+        Teralu Originals • AI Prompt Studio
       </div>
-      <h1>Merry Christmas &amp; Happy New Year 2027 AI Prompts</h1>
-      <p>Upload your selfie in ChatGPT or Gemini, paste any festive celebration prompt below, and generate your holiday portrait in seconds.</p>
+      <h1>Discover your next AI masterpiece.</h1>
+      <p>Explore free creative prompts for ChatGPT and Gemini — portraits, festivals, fashion, digital art and more.</p>
 
       <div class="status-strip" aria-label="Unlock progress">
         <span id="ytChip" class="status-chip">▶ YouTube: Step 1</span>
@@ -587,10 +588,19 @@
       </div>
     </header>
 
+    <div class="studio-cta"><a href="https://www.youtube.com/@teraluoriginals" target="_blank" rel="noopener noreferrer">Subscribe on YouTube</a><a href="https://www.instagram.com/teraluoriginals/" target="_blank" rel="noopener noreferrer">Follow on Instagram</a></div>
+    <input class="studio-search" id="studioSearch" type="search" placeholder="Search portraits, festivals, fashion, art..." aria-label="Search prompts" />
+    <p class="studio-note" id="studioCount" aria-live="polite"></p>
     <div class="tabs" role="tablist">
-      <button class="tab active" data-filter="all">All Celebrations (8)</button>
+      <button class="tab active" data-filter="all">Explore all (32)</button>
       <button class="tab" data-filter="christmas">🎄 Christmas (4)</button>
       <button class="tab" data-filter="newyear">🎆 New Year 2027 (4)</button>
+      <button class="tab" data-filter="portrait">Portraits</button>
+      <button class="tab" data-filter="couple">Couples</button>
+      <button class="tab" data-filter="fashion">Fashion</button>
+      <button class="tab" data-filter="art">Digital Art</button>
+      <button class="tab" data-filter="creator">Creators</button>
+      <button class="tab" data-filter="events">Occasions</button>
     </div>
 
     <main id="grid" class="grid"></main>
@@ -647,6 +657,8 @@
 
     /* 1-to-1 matched with the 8 generated Christmas & New Year 2027 celebration images */
     const PROMPTS = [
+{"id":"studio-portrait-1","category":"portrait","badge":"Portraits","title":"Cinematic street portrait","image":null,"prompt":"Create an original cinematic street portrait with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use soft directional daylight and subtle warm highlights. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-portrait-2","category":"portrait","badge":"Portraits","title":"Royal studio portrait","image":null,"prompt":"Create an original royal studio portrait with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use dramatic side lighting and rich but natural colors. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-portrait-3","category":"portrait","badge":"Portraits","title":"Professional headshot","image":null,"prompt":"Create an original professional headshot with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use balanced studio lighting and refined textures. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-portrait-4","category":"portrait","badge":"Portraits","title":"Vintage film portrait","image":null,"prompt":"Create an original vintage film portrait with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use atmospheric depth and carefully controlled contrast. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-couple-1","category":"couple","badge":"Couples","title":"Golden hour couple","image":null,"prompt":"Create an original golden hour couple with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use soft directional daylight and subtle warm highlights. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-couple-2","category":"couple","badge":"Couples","title":"Traditional wedding portrait","image":null,"prompt":"Create an original traditional wedding portrait with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use dramatic side lighting and rich but natural colors. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-couple-3","category":"couple","badge":"Couples","title":"Rainy evening romance","image":null,"prompt":"Create an original rainy evening romance with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use balanced studio lighting and refined textures. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-couple-4","category":"couple","badge":"Couples","title":"Anniversary editorial","image":null,"prompt":"Create an original anniversary editorial with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use atmospheric depth and carefully controlled contrast. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-fashion-1","category":"fashion","badge":"Fashion","title":"Silk saree editorial","image":null,"prompt":"Create an original silk saree editorial with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use soft directional daylight and subtle warm highlights. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-fashion-2","category":"fashion","badge":"Fashion","title":"Luxury menswear","image":null,"prompt":"Create an original luxury menswear with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use dramatic side lighting and rich but natural colors. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-fashion-3","category":"fashion","badge":"Fashion","title":"Streetwear campaign","image":null,"prompt":"Create an original streetwear campaign with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use balanced studio lighting and refined textures. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-fashion-4","category":"fashion","badge":"Fashion","title":"Minimal monochrome fashion","image":null,"prompt":"Create an original minimal monochrome fashion with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use atmospheric depth and carefully controlled contrast. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-art-1","category":"art","badge":"Digital Art","title":"Fantasy floating city","image":null,"prompt":"Create an original fantasy floating city with a clear focal subject and intentional composition. Use soft directional daylight and subtle warm highlights. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-art-2","category":"art","badge":"Digital Art","title":"Original cartoon character","image":null,"prompt":"Create an original original cartoon character with a clear focal subject and intentional composition. Use dramatic side lighting and rich but natural colors. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-art-3","category":"art","badge":"Digital Art","title":"Watercolor village","image":null,"prompt":"Create an original watercolor village with a clear focal subject and intentional composition. Use balanced studio lighting and refined textures. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-art-4","category":"art","badge":"Digital Art","title":"Retro futuristic city","image":null,"prompt":"Create an original retro futuristic city with a clear focal subject and intentional composition. Use atmospheric depth and carefully controlled contrast. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-creator-1","category":"creator","badge":"Creators","title":"YouTube mystery thumbnail","image":null,"prompt":"Create an original youtube mystery thumbnail with a clear focal subject and intentional composition. Reserve clean negative space for optional headline typography; do not invent logos or brand marks. Use soft directional daylight and subtle warm highlights. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 16:9 composition without watermarks or unwanted text."},{"id":"studio-creator-2","category":"creator","badge":"Creators","title":"Podcast cover","image":null,"prompt":"Create an original podcast cover with a clear focal subject and intentional composition. Reserve clean negative space for optional headline typography; do not invent logos or brand marks. Use dramatic side lighting and rich but natural colors. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 16:9 composition without watermarks or unwanted text."},{"id":"studio-creator-3","category":"creator","badge":"Creators","title":"Minimal product campaign","image":null,"prompt":"Create an original minimal product campaign with a clear focal subject and intentional composition. Reserve clean negative space for optional headline typography; do not invent logos or brand marks. Use balanced studio lighting and refined textures. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 16:9 composition without watermarks or unwanted text."},{"id":"studio-creator-4","category":"creator","badge":"Creators","title":"Travel poster","image":null,"prompt":"Create an original travel poster with a clear focal subject and intentional composition. Reserve clean negative space for optional headline typography; do not invent logos or brand marks. Use atmospheric depth and carefully controlled contrast. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 16:9 composition without watermarks or unwanted text."},{"id":"studio-events-1","category":"events","badge":"Occasions","title":"Sankranti courtyard portrait","image":null,"prompt":"Create an original sankranti courtyard portrait with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use soft directional daylight and subtle warm highlights. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-events-2","category":"events","badge":"Occasions","title":"Republic Day cultural portrait","image":null,"prompt":"Create an original republic day cultural portrait with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use dramatic side lighting and rich but natural colors. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-events-3","category":"events","badge":"Occasions","title":"Birthday studio portrait","image":null,"prompt":"Create an original birthday studio portrait with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use balanced studio lighting and refined textures. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},{"id":"studio-events-4","category":"events","badge":"Occasions","title":"Family celebration portrait","image":null,"prompt":"Create an original family celebration portrait with a clear focal subject and intentional composition. If a reference photo is supplied, preserve the person's facial identity, skin tone and natural proportions; otherwise create an original subject. Use atmospheric depth and carefully controlled contrast. Keep the background coherent, details sharp, anatomy natural and visual hierarchy strong. Deliver a polished 4:5 composition without watermarks or unwanted text."},
+
       {
         id: "xmas-1",
         category: "christmas",
@@ -1105,7 +1117,9 @@
     let activeLightboxPrompt = "";
     function openLightbox(item) {
       activeLightboxPrompt = item.prompt;
-      lightboxImg.src = item.image;
+      lightboxImg.hidden = !item.image;
+      lightboxImg.style.display = item.image ? "block" : "none";
+      if (item.image) lightboxImg.src = item.image; else lightboxImg.removeAttribute("src");
       lightboxImg.alt = item.title;
       lightboxTitle.textContent = item.title;
       lightboxPrompt.textContent = item.prompt;
@@ -1133,17 +1147,23 @@
       return `/.netlify/images?url=${encodeURIComponent("/" + path)}&w=${width}&fm=webp&q=${quality}`;
     }
 
+    let currentFilter = "all";
+    const studioSearch = document.getElementById("studioSearch");
+    studioSearch.addEventListener("input", () => render(currentFilter));
     function render(filter = "all") {
+      currentFilter = filter;
       grid.innerHTML = "";
-      const list = PROMPTS.filter(item => filter === "all" || item.category === filter);
+      const query = studioSearch.value.trim().toLowerCase();
+      const list = PROMPTS.filter(item => (filter === "all" || item.category === filter) && `${item.title} ${item.badge} ${item.prompt}`.toLowerCase().includes(query));
+      document.getElementById("studioCount").textContent = `${list.length} prompts available`;
 
       list.forEach((item, index) => {
         const card = document.createElement("article");
         card.className = "card";
-        card.style.transitionDelay = `${index * 60}ms`;
+        card.style.transitionDelay = `${Math.min(index, 5) * 60}ms`;
         card.innerHTML = `
           <div class="media-wrap" title="Tap to enlarge preview">
-            <img src="${optimizedImage(item.image, 640)}" srcset="${[320, 480, 640, 960].map(w => `${optimizedImage(item.image, w)} ${w}w`).join(", ")}" sizes="(max-width: 580px) calc(100vw - 32px), (max-width: 870px) 46vw, 345px" alt="${item.title}" loading="${index === 0 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "auto"}" decoding="async" />
+            ${item.image ? `<img src="${optimizedImage(item.image, 640)}" srcset="${[320, 480, 640, 960].map(w => `${optimizedImage(item.image, w)} ${w}w`).join(", ")}" sizes="(max-width: 580px) calc(100vw - 32px), (max-width: 870px) 46vw, 345px" alt="${item.title}" loading="${index === 0 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "auto"}" decoding="async" />` : `<div class="studio-art"><strong>${item.title}</strong><small>Original prompt • create your own image</small></div>`}
             <div class="media-gradient"></div>
             <span class="tag-floating">${item.badge}</span>
             <span class="zoom-hint" aria-hidden="true">⤢</span>
@@ -1156,7 +1176,7 @@
         `;
 
         const img = card.querySelector("img");
-        img.addEventListener("error", () => {
+        if (img) img.addEventListener("error", () => {
           if (img.hasAttribute("srcset")) {
             img.removeAttribute("srcset");
             img.src = item.image;
