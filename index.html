@@ -1129,6 +1129,10 @@
       });
     }, { threshold: 0.08 });
 
+    function optimizedImage(path, width, quality = 78) {
+      return `/.netlify/images?url=${encodeURIComponent("/" + path)}&w=${width}&fm=webp&q=${quality}`;
+    }
+
     function render(filter = "all") {
       grid.innerHTML = "";
       const list = PROMPTS.filter(item => filter === "all" || item.category === filter);
@@ -1139,7 +1143,7 @@
         card.style.transitionDelay = `${index * 60}ms`;
         card.innerHTML = `
           <div class="media-wrap" title="Tap to enlarge preview">
-            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            <img src="${optimizedImage(item.image, 640)}" srcset="${[320, 480, 640, 960].map(w => `${optimizedImage(item.image, w)} ${w}w`).join(", ")}" sizes="(max-width: 580px) calc(100vw - 32px), (max-width: 870px) 46vw, 345px" alt="${item.title}" loading="${index === 0 ? "eager" : "lazy"}" fetchpriority="${index === 0 ? "high" : "auto"}" decoding="async" />
             <div class="media-gradient"></div>
             <span class="tag-floating">${item.badge}</span>
             <span class="zoom-hint" aria-hidden="true">⤢</span>
@@ -1153,6 +1157,11 @@
 
         const img = card.querySelector("img");
         img.addEventListener("error", () => {
+          if (img.hasAttribute("srcset")) {
+            img.removeAttribute("srcset");
+            img.src = item.image;
+            return;
+          }
           img.style.display = "none";
           card.querySelector(".media-wrap").insertAdjacentHTML(
             "afterbegin",
